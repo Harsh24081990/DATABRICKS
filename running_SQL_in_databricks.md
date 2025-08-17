@@ -18,3 +18,9 @@ result = spark.sql("""
 # Show the result of the query
 result.show()
 ```
+
+--------------------
+
+## Note: For converting a datafram again from any table/view, we can use `spark.sql` or `spark.table` like below:-
+- df2 = spark.sql("SELECT * FROM employee_data")
+- df2 = spark.table("employee_data")
