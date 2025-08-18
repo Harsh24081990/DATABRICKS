@@ -10,6 +10,7 @@ Yes, you can rollback a more than a year old **Delta table** in Databricks, but 
 -----
 
 ## You can change **retention period** in **two ways**:
+## `logRetentionDuration`
 
 ---
 
