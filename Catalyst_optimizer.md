@@ -11,11 +11,11 @@ Unresolved Logical Plan → (Analyzer) → Resolved Logical Plan → (Catalyst O
 ```
 
 ### Optimization techniques used by catalyst optimizer:-
-  ### Predicate Pushdown --> Move filters closer to data source to reduce scan.
-  ### Constnt Folding --> `SELECT 2+3 → SELECT 5`
-  ### Column Pruning --> Drop unused columns.
-  ### Partition Pruning --> Skip partitions based on filter conditions.
-  ### Join strategy  --> Decides an initial join strategy (e.g., shuffle join, broadcast join)
+  ### 1. Predicate Pushdown --> Move filters closer to data source to reduce scan.
+  ### 2. Constnt Folding --> `SELECT 2+3 → SELECT 5`
+  ### 3. Column Pruning --> Drop unused columns.
+  ### 4. Partition Pruning --> Skip partitions based on filter conditions.
+  ### 5. Join strategy  --> Decides an initial join strategy (e.g., shuffle join, broadcast join)
 
 -----------------------
 #### Notes:-
