@@ -44,18 +44,17 @@
 
 #### QUE: If you are running a VACCUM command on a table which was created and loaded 7 days before and no changes or updates on that table after that, what will happen to that file ?
 #### ANS: 
-If your table was created & loaded 7 days ago and no updates/inserts/deletes happened after that:
-	• When you run VACUUM, the original data files (older than 7 days) will be deleted permanently from storage.
-	• The table will still be usable, but you will lose the ability to time travel to versions older than 7 days.
+- When you run VACUUM, the original data files (older than 7 days) will be deleted permanently from storage.
+- The table will still be usable, but you will lose the ability to time travel to versions older than 7 days.
 
 #### QUE: What If we use ---> VACUUM table_name RETAIN 0 HOURS; ?
 #### ANS: 
-• Spark/Delta immediately deletes all old files that are no longer needed for the latest snapshot.
-• It ignores the default 7-day safety period, so time travel will break instantly (you cannot query old versions).
-Note:-
-When you run VACUUM:
-	• Only the obsolete files (not referenced in the latest snapshot --> Spark looks at the _delta_log/ to know the latest snapshot) are deleted.
-	• Older versions of files are needed only for time travel.
-The files that represent the current snapshot are kept, so the table remains usable.
+- Spark/Delta immediately deletes all old files that are no longer needed for the latest snapshot.
+- It ignores the default 7-day safety period, so time travel will break instantly (you cannot query old versions).
+- Note:-
+- When you run VACUUM:
+	- • Only the obsolete files (not referenced in the latest snapshot --> Spark looks at the _delta_log/ to know the latest snapshot) are deleted.
+	- • Older versions of files are needed only for time travel.
+ 	- The files that represent the current snapshot are kept, so the table remains usable.
 
 ----------------
