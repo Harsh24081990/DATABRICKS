@@ -9,17 +9,17 @@
 ```version as of```
 ```timestamp as of```
 
-- select * from table version as of 0 (or 1 or n)
+- ```select * from table version as of 0 (or 1 or n)```
 Also we can use based of timestamp as well. 
-- select * from table timestamp as of '2024-04-07T.....'
+- ```select * from table timestamp as of '2024-04-07T.....'```
 
 *** To restore the table to some previous state :- 
--- RESTORE table to version as of 0
--- RESTORE table to timestamp as of '2024--'
+- ```RESTORE table to version as of 0```
+- ```RESTORE table to timestamp as of '2024--```
 
-
-	- Under the hood each update/operation on the deltalake table,, creates one separate parquet files inside "<table_name>" folder, in order to keep track of all the changes.  
-	- Also multiple change logs  file will be created in a folder called "_delta_logs" inside "<table_name>" folder for the exact operations or updates performed on the files.  This folder creates ".JSON" file for each and every versions. 
+- Under the hood each update/operation on the deltalake table,, creates one separate parquet files inside "<table_name>" folder, in order to keep track of all the changes.  
+- Also multiple change logs  file will be created in a folder called "_delta_logs" inside "<table_name>" folder for the exact operations or updates performed on the files.  T
+- This folder creates ".JSON" file for each and every versions. 
 	- over the period of time, auto check point is created to avoid creating huge number of logs. so by combine info of multiple .json file a ".checkpoint" file gets created. 
 	- Another file is present in delta_logs folder with ".crc" extension. CRC file ---> cyclic redundancy check.
 
