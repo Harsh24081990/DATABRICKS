@@ -1,6 +1,6 @@
 # Time Travel Feature
 
-## While working with databricks DELTA format, this is an important feature which allows us to view or rollback any table to some previous version or timestamp. 
+### While working with databricks DELTA format, this is an important feature which allows us to view or rollback any table to some previous version or timestamp. 
 
 ### To Revert the changes (update/delete) done on the tables. 
 ```describe history <table_name>``` ---> gives the complete history of table in form of version numbers. (every update is captured in one version)
