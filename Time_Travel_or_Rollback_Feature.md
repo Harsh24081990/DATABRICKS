@@ -16,13 +16,14 @@
 - ```RESTORE table to version as of 0```
 - ```RESTORE table to timestamp as of '2024--```
 ---------------
+### NOTES:-
 - Under the hood each update/operation on the deltalake table,, creates one separate parquet files inside "<table_name>" folder, in order to keep track of all the changes.  
 - Also multiple change logs  file will be created in a folder called "_delta_logs" inside "<table_name>" folder for the exact operations or updates performed on the files.  T
 - This folder creates ".JSON" file for each and every versions. 
 - over the period of time, auto check point is created to avoid creating huge number of logs. so by combine info of multiple .json file a ".checkpoint" file gets created. 
 - Another file is present in delta_logs folder with ".crc" extension. CRC file ---> cyclic redundancy check.
 ----------------
-### NOTE:-
+### NOTES:-
 - Time travel feature depends on the **Delta transaction logs (json) + Actual data file (parquet)**
 - Default retention period of these logs are **90 days**. but can be increased using :-
 - ```SET spark.databricks.delta.logRetentionDuration = '365 days';```
@@ -35,7 +36,7 @@
 - So we need to clean up the datafile (parquet file) manually. we can use it using VACUUM command which will delete the data files which are out of retention period. (Default retention period is 7 days  for vacuum command.)
 - ```VACUUM <table_name>``` 
 
-### Note: 
+### NOTES:-
 - In Databricks/Delta Lake, the VACUUM command’s retention period can be changed with the RETAIN clause:
 - ```VACUUM table_name RETAIN 48 HOURS;```
 - If you run VACUUM with 7 days (default) → the old data files get deleted after 7 days. Now the history will be visible for that table, but if we try to rollback to any date older than 7 days, the rollback will fail because the file itself is not present. 
