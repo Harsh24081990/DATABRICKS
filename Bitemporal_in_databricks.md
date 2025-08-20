@@ -1,4 +1,4 @@
-In **Databricks (Delta Lake)**, **bitemporal** means managing data along **two timelines** at the same time:
+### In **Databricks (Delta Lake)**, **bitemporal** means managing data along **two timelines** at the same time:
 
 1. **Valid Time (Business Time)**
 
