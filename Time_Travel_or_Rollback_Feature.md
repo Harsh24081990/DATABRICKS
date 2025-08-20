@@ -42,12 +42,12 @@
 - If you run VACUUM with 7 days (default) → the old data files get deleted after 7 days. Now the history will be visible for that table, but if we try to rollback to any date older than 7 days, the rollback will fail because the file itself is not present. 
 ----------------------------------------
 
-## QUE: If you are running a VACCUM command on a table which was created and loaded 7 days before and no changes or updates on that table after that, what will happen to that file ?
+### QUE: If you are running a VACCUM command on a table which was created and loaded 7 days before and no changes or updates on that table after that, what will happen to that file ?
 ### ANS: 
 - When you run VACUUM, the original data files (older than 7 days) will be deleted permanently from storage.
 - The table will still be usable, but you will lose the ability to time travel to versions older than 7 days.
 --------------
-## QUE: What If we use ---> VACUUM table_name RETAIN 0 HOURS; ?
+### QUE: What If we use ---> VACUUM table_name RETAIN 0 HOURS; ?
 ### ANS: 
 - Spark/Delta immediately deletes all old files that are no longer needed for the latest snapshot.
 - It ignores the default 7-day safety period, so time travel will break instantly (you cannot query old versions).
@@ -58,7 +58,7 @@
  	- The files that represent the current snapshot are kept, so the table remains usable.
 
 -------
-## QUE: Can we rollback a table which is more than a year odler ?
+### QUE: Can we rollback a table which is more than a year odler ?
 ### ANS: 
 Yes, you can rollback a more than a year old **Delta table** in Databricks, but with conditions:
 
