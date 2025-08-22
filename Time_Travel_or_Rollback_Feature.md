@@ -101,7 +101,7 @@ spark.conf.set("spark.databricks.delta.deletedFileRetentionDuration", "365 days"
 
 ----------------
 
-### QUE: what is we run the command --> VACUUM students RETAIN 0 HOURS;
+### QUE: what if we run the command --> VACUUM students RETAIN 0 HOURS;
 ### ANS: 
 👉 It will fail with an error.
 Delta Lake enforces a minimum retention period of 168 hours (7 days) by default, so you cannot use 0 HOURS (or anything less than 7 days) unless you explicitly turn off that check.
