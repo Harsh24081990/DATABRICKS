@@ -100,3 +100,18 @@ spark.conf.set("spark.databricks.delta.deletedFileRetentionDuration", "365 days"
 * For **all tables in a job/cluster** → use Spark conf.
 
 ----------------
+
+### QUE: what is we run the command --> VACUUM students RETAIN 0 HOURS;
+### ANS: 
+👉 It will fail with an error.
+Delta Lake enforces a minimum retention period of 168 hours (7 days) by default, so you cannot use 0 HOURS (or anything less than 7 days) unless you explicitly turn off that check.
+```
+Error in SQL statement: AnalysisException: 
+The retention period (0 hours) is less than the minimum retention interval (168 hours). 
+If you really want to vacuum with such a low retention, set 
+'spark.databricks.delta.retentionDurationCheck.enabled' = false.
+```
+- If the retention duration check is disabled already:-
+- → `VACUUM students RETAIN 0 HOURS` will delete all data files that are no longer referenced by the Delta Lake transaction log, without keeping any retention buffer.
+
+-------------------------------
