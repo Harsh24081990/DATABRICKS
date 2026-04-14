@@ -1,0 +1,5 @@
+- ### When we create any Delta table in databricks (Using Location keyword), the following folders are automatically gets created in the specified ADLS location.
+- - __tmp_path_dir
+  - _staged_commits
+  - .crc file
+  - .json file
