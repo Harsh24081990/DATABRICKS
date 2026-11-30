@@ -138,8 +138,8 @@ In Humana project, Hashicorp vault is used for saving and fetching all the secre
 
 Along with these we give below databricks secret scop values.
 - Adb_secret_scope_name
-- Secret_scope_id
-- Secret_scope_tanent_id
-- Secret_scope_secrete_value
+- Adb_Secret_scope_key_appid
+- Adb_Secret_scope_key_secret
+- Adb_Secret_scope_key_tanent_id
 
 --------------
