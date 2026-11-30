@@ -117,8 +117,8 @@ dbutils.fs.ls("/mnt/<your-mount-name>")
 ```
 Read a CSV/Parquet/JSON File present at ADLS Using Spark
 ```
---------------------------------
 
+--------------------------------
 ################# HASHICORP ##########################
 
 HashiCorp is a company that provides tools for infrastructure automation, cloud security, and secrets management.
