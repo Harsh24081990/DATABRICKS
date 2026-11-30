@@ -116,6 +116,11 @@ list all the files in ADLS location:-
 dbutils.fs.ls("/mnt/<your-mount-name>")
 ```
 Read a CSV/Parquet/JSON File present at ADLS Using Spark
+```
+df = spark.read.parquet("/mnt/<your-mount-name>/sales/data.parquet")
+df.printSchema()
+df.show()
+```
 
 ---------------------------
 
@@ -125,9 +130,12 @@ HashiCorp is a company that provides tools for infrastructure automation, cloud 
 HashiCorp Vault, which is similar to Azure Key Vault. Both are used to securely store and manage sensitive information such as passwords, API keys, database credentials, and secrets.
 Whils AKV is limited to azure cloud , Hashicorp supports Multi-cloud (Azure, AWS, GCP) and on-premises.
 
-In Humana project, Hashicorp vault is used for saving and fetching all the secret values to connect databricks with on-premises or any other secrets. 
+In Humana project, Hashicorp vault is used for saving and fetching all the secret values to connect databricks with on-premises or any other secrets. we need to provide following values in notebook:-
+- hashicorp_url
+- hashicorp_appname
+- hashicorp_appfloder
+- hashicorp_namespace
 
-df = spark.read.parquet("/mnt/<your-mount-name>/sales/data.parquet")
-df.printSchema()
-df.show()
+we provide these values through config file. 
+
 
