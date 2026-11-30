@@ -150,3 +150,10 @@ All the EDW secrete values (edw_servername, edw_database_name, edw_account_name,
 Then these values are access by the databricks at runtime via '**Databricks Secret Scope**'
 
 ---------
+
+### onprem to databricks table load
+
+https://github.com/Harsh24081990/DATABRICKS_pub/blob/main/oracle_to_databricks_table_load.md
+
+------------
+
