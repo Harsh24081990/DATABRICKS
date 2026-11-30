@@ -146,7 +146,7 @@ Along with these we give below databricks secret scop values.
 
 ## Summary: 
 Ex. While connecting on-premises server from databricks notebook, 
-All the EDW secrete values (edw_servername, edw_database_name, edw_account_name, edw_port, edw_driver) are kept in AKV or in the Hashicorp vault. 
-Then these values are access by the databricks at runtime via 'Databricks Secret Scope'
+All the EDW secrete values (edw_servername, edw_database_name, edw_account_name, edw_port, edw_driver) are kept in **AKV or in the Hashicorp vault**. 
+Then these values are access by the databricks at runtime via '**Databricks Secret Scope**'
 
 ---------
