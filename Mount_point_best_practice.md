@@ -119,7 +119,7 @@ Read a CSV/Parquet/JSON File present at ADLS Using Spark
 
 --------------------------------
 
-# ################# HASHICORP ##########################
+################## HASHICORP ##########################
 
 HashiCorp is a company that provides tools for infrastructure automation, cloud security, and secrets management.
 HashiCorp Vault, which is similar to Azure Key Vault. Both are used to securely store and manage sensitive information such as passwords, API keys, database credentials, and secrets.
