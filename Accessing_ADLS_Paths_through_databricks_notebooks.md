@@ -823,8 +823,134 @@ These notes are based on Microsoft Azure Databricks documentation:
 
 - [DBFS Mounting (Legacy)](https://learn.microsoft.com/en-us/azure/databricks/dbfs/mounts?utm_source=chatgpt.com)
 - [Unity Catalog Cloud Storage Connection](https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/?utm_source=chatgpt.com)
-- [Azure Managed Identity Configuration](https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-storage/azure-managed-identities?utm_source=chatgpt.com)
+- [Azure Managed Identity Configuration](https://learn.microsoft.com/en-us/azure/databricks/connect/unity-catalog/cloud-
+- storage/azure-managed-identities?utm_source=chatgpt.com)
 - [Unity Catalog Volumes](https://learn.microsoft.com/en-us/azure/databricks/volumes/?utm_source=chatgpt.com)
 - [Create and Manage Volumes](https://learn.microsoft.com/en-us/azure/databricks/volumes/utility-commands?utm_source=chatgpt.com)
 
 **For practical project learning:** Start with Method 3—Unity Catalog External Volumes. Understand Method 1 well enough to maintain legacy projects, and Method 2 well enough to recognize both direct credential configuration and UC-governed ABFSS access.
+
+----------------------
+
+## Explain what is service principal, UC Storage Credential, Azure Managed Identity ?
+
+These three concepts are related to **authentication and authorization between Azure Databricks and ADLS Gen2**, but they serve different purposes.
+
+## **1. Service Principal (SP)**
+
+A **Service Principal is an identity created in Microsoft Entra ID (formerly Azure Active Directory) for an application or service**, rather than a human user.
+
+It allows Databricks or another application to authenticate with Azure resources.
+
+- **Created in:** Microsoft Entra ID (typically through App Registration).
+- **Authentication:** Commonly uses Client ID + Client Secret (or certificate).
+- **Authorization:** Azure RBAC roles, such as Storage Blob Data Reader/Contributor.
+- **Used for:** Accessing ADLS from Databricks, ADF, applications, and automation.
+
+**Example:**
+
+```
+Client ID     : abc123
+Tenant ID     : xyz789
+Client Secret : ********
+```
+
+Databricks uses these credentials to authenticate as the Service Principal and access ADLS, provided the identity has the necessary permissions.
+
+**Limitation:** Client secrets expire and require secure storage and rotation.
+
+## **2. Azure Managed Identity (MI)**
+
+A **Managed Identity is an Azure-managed identity used by Azure resources to authenticate to other Azure services without manually managing passwords or client secrets.**
+
+Technically, a Managed Identity is backed by a Service Principal managed by Azure.
+
+- **Created in:** Azure Portal as a system-assigned or user-assigned identity.
+- **Authentication:** Azure handles credentials and token management automatically.
+- **Authorization:** Azure RBAC roles and applicable storage ACLs.
+- **Used for:** Secure access from Azure resources to ADLS, Key Vault, and other Azure services.
+
+**Two types:**
+
+| System-assigned              | User-assigned                         |
+| ---------------------------- | ------------------------------------- |
+| Linked to one Azure resource | Created as a separate Azure resource  |
+| Deleted with that resource   | Has an independent lifecycle          |
+| Not shared across resources  | Can be assigned to multiple resources |
+
+**Databricks example:**
+
+An Azure Databricks Access Connector uses a Managed Identity that has permission to access ADLS.
+
+**Advantage:** No client secret needs to be stored or rotated by developers.
+
+## **3. Unity Catalog Storage Credential**
+
+A **Storage Credential is an object in Databricks Unity Catalog that represents the authentication mechanism used to access cloud storage.**
+
+It is not itself an Azure identity.
+
+- **Created in:** Databricks Unity Catalog.
+- **Authentication:** References an Azure Managed Identity or supported Service Principal credentials.
+- **Purpose:** Allows Unity Catalog to authenticate to ADLS securely.
+- **Used by:** Unity Catalog External Locations.
+
+**Example:**
+
+```
+Storage Credential: adls_credential
+           |
+           v
+Azure Managed Identity
+           |
+           v
+ADLS Gen2
+```
+
+An External Location associates the Storage Credential with a particular ADLS storage path.
+
+## **4. How all three work together**
+
+**Databricks Notebook**
+
+**Unity Catalog External Volume**
+
+File access through /Volumes/
+
+**External Location**
+
+ADLS path + Storage Credential
+
+**UC Storage Credential**
+
+References the Managed Identity
+
+**Azure Databricks Access Connector**
+
+Provides the Managed Identity
+
+**ADLS Gen2**
+
+Azure RBAC / ACL authorization
+
+### **5. Quick comparison for interviews**
+
+| Feature                            | Service Principal                          | Managed Identity                      | UC Storage Credential              |
+| ---------------------------------- | ------------------------------------------ | ------------------------------------- | ---------------------------------- |
+| What is it?                        | Application identity                       | Azure-managed application identity    | Databricks UC object               |
+| Created in                         | Microsoft Entra ID                         | Azure                                 | Databricks Unity Catalog           |
+| Client secret required?            | Often, but certificates are also supported | No                                    | No when using Managed Identity     |
+| Main purpose                       | Authenticate an application                | Authenticate without managing secrets | Define cloud authentication for UC |
+| Preferred for new UC + ADLS setup? | Legacy/alternative                         | Yes                                   | Yes, referencing MI                |
+
+**Interview takeaway:**
+
+A **Service Principal** is an application identity that commonly authenticates using client credentials. A **Managed Identity** is an Azure-managed identity that eliminates manual credential management. A **UC Storage Credential** is a Databricks object that references an Azure identity, preferably a Managed Identity, to provide authenticated access to ADLS.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn+2
+
+
+
+The key distinction is that **Service Principal and Managed Identity are Azure identities, whereas Storage Credential is a Unity Catalog configuration object.**
