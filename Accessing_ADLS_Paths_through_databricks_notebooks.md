@@ -831,8 +831,11 @@ These notes are based on Microsoft Azure Databricks documentation:
 **For practical project learning:** Start with Method 3—Unity Catalog External Volumes. Understand Method 1 well enough to maintain legacy projects, and Method 2 well enough to recognize both direct credential configuration and UC-governed ABFSS access.
 
 ----------------------
+# ##############################################
+------------------
+---------
 
-## Explain what is service principal, UC Storage Credential, Azure Managed Identity ?
+# QUESTION: Explain what is service principal, UC Storage Credential, Azure Managed Identity ?
 
 These three concepts are related to **authentication and authorization between Azure Databricks and ADLS Gen2**, but they serve different purposes.
 
