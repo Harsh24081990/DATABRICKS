@@ -5,6 +5,7 @@ Auto Loader is a feature in Databricks designed for efficiently ingesting data f
 - ### readStream = Spark Structured Streaming method used to read data incrementally from a source, such as ADLS, Kafka, etc.
 - ### cloudFiles = The keyword that tells Databricks to use **Auto Loader** feature for reading source files.
 - ### cloudFiles.format = Specifies the actual source file format, such as CSV, JSON, or Parquet.
+- ### NOTE: Unlike Auto Loader, which uses "cloudFiles", Kafka uses the format identifier "kafka".
 
 -------------
 
