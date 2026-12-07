@@ -34,6 +34,8 @@ schema = StructType([
 
 # Set the source directory for the incoming files
 source_directory = "s3://your-bucket/path-to-data/"
+#### or direct abfss path can be used.
+source_directory = "abfss://raw@mystorage.dfs.core.windows.net/employees/"
 
 # Use Auto Loader to read new files
 df = (spark.readStream
