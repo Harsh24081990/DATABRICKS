@@ -1,5 +1,12 @@
 Auto Loader is a feature in Databricks designed for efficiently ingesting data from cloud storage, such as Amazon S3 and Azure Blob Storage, into Delta Lake tables. It automates the process of detecting and processing new files as they arrive in the specified storage location, enabling near real-time data ingestion without needing complex management.
 
+------
+
+### cloudFiles = The keyword that tells Databricks to use **Auto Loader** feature for reading source files.
+### cloudFiles.format = Specifies the actual source file format, such as CSV, JSON, or Parquet.
+
+-------------
+
 ### Key Features of Auto Loader
 
 1. **File Notification**:
