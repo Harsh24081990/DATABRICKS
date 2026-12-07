@@ -16,6 +16,8 @@
 
 ----------------------------------
 ##### **what is unity catalog**
+https://learn.microsoft.com/en-us/azure/databricks/data-governance/unity-catalog/
+
 https://www.youtube.com/watch?v=vwIujIbqEKQ&list=PL6pAXQQpiH-mi8AO5_UDPpOPPjted9kCv&index=1
 ##### **enabling unity catalog on workspaces**
 https://www.youtube.com/watch?v=f6Acij4hPqA&list=PL6pAXQQpiH-mi8AO5_UDPpOPPjted9kCv&index=2
