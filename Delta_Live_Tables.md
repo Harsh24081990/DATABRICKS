@@ -1,4 +1,4 @@
-## NOTE: DLT now converted to "Lakeflow Spark Declarative Pipelines" and recommended by databricks to use Lakeflow in place of DLT, but still oloder DLT syntax also works as of now. 
+#### NOTE: DLT now replaced by "Lakeflow Spark Declarative Pipelines" and recommended by databricks to use Lakeflow in place of DLT, but still oloder DLT syntax also works as of now. 
 
 Here’s a **clear list of main features of Delta Live Tables (DLT)** with short explanations:
 
