@@ -61,11 +61,8 @@ In **Azure Databricks (paid/enterprise version)**, compute can be classified in 
 | **3. SQL Warehouse**       | SQL queries, BI, reporting          | Power BI dashboards                                 |
 | **4. Pipeline Compute**    | Declarative data pipelines          | Lakeflow Spark Declarative Pipelines (formerly DLT) |
 
-These categories describe the workloads.&#x20;
+----
 
-[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
-
-Microsoft Learn+1
 
 
 
@@ -78,12 +75,7 @@ Microsoft Learn+1
 | More configuration control                  | Less infrastructure management                        |
 | Available for notebooks, jobs and pipelines | Available for supported notebooks, jobs and pipelines |
 
-SQL warehouses also have three variants: **Classic, Pro and Serverless**.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
-
-Microsoft Learn+1
-
+SQL warehouses also have three variants: **Classic, Pro and Serverless**
 
 
 ## **3. Practical production examples**
@@ -101,11 +93,7 @@ Microsoft Learn+1
 
 **Important interview point:** All-Purpose and Jobs Compute are different workload categories, while Classic and Serverless describe how the underlying compute is managed.
 
-Also, **Standard and Dedicated are compute access modes**, not separate compute types.&#x20;
-
-[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
-
-Microsoft Learn
+Also, **Standard and Dedicated are compute access modes**, not separate compute types.
 
 ------
 
@@ -116,4 +104,112 @@ broadly. In Azure Databricks, compute refers to the processing resources used to
 In short: A cluster is a type of compute, but not all compute is a user-managed cluster.
 
 ------------
+
+## QUE: generally in production env. we schedule jobs on job cluster or or serverless cluster ?
+
+In **Azure Databricks production environments**, both **Classic Jobs Compute (Job Cluster)** and **Serverless Compute** are used.
+
+However, **Databricks currently recommends Serverless Compute for most new production jobs**, provided the workload is supported.
+
+
+## **1. Job Cluster vs Serverless Compute**
+
+| Feature                     | Classic Job Cluster                  | Serverless Compute        |
+| --------------------------- | ------------------------------------ | ------------------------- |
+| Production usage            | Yes                                  | Yes                       |
+| Infrastructure              | You configure the cluster            | Databricks manages it     |
+| Cluster sizing              | Select VM type, workers, autoscaling | Automatically managed     |
+| Databricks Runtime          | You select the version               | Automatically managed     |
+| Photon                      | Configurable                         | Automatically enabled     |
+| Custom Spark configurations | More control                         | Limited                   |
+| Startup                     | Cluster provisioning required        | Managed automatically     |
+| Best suited for             | Specialized/custom workloads         | Most modern ETL workloads |
+
+## **2. Which should we use in production?**
+
+**Scenario 1: Daily ETL pipeline**
+
+ADLS Gen2 → Bronze → Silver → Gold
+
+**Recommended: Serverless Jobs**, when supported.
+
+Why? No cluster sizing, automatic scaling, and less infrastructure management.
+
+**Scenario 2: Job requiring custom configurations**
+
+Suppose your ETL pipeline requires specific Spark configurations, RDD APIs, custom cluster initialization scripts, or specialized dependencies.
+
+**Recommended: Classic Jobs Compute**, because serverless does not support all these capabilities.
+
+
+
+**Scenario 3: SQL reporting jobs**
+
+**Recommended: SQL Warehouse**, generally Serverless SQL Warehouse where supported.
+
+## **3. How do we schedule production jobs?**
+
+In Azure Databricks:
+
+1. Navigate to **Jobs & Pipelines → Create Job**.
+2. Add a Notebook, Python, or SQL task.
+3. Select the appropriate compute (Serverless, Classic Jobs Compute, or SQL Warehouse, depending on task type).
+4. Configure the schedule, such as daily at 2 AM.
+5. Configure retries, notifications, and permissions.
+
+A production job can also contain multiple tasks using different compute types.
+
+## **4. Interview-ready answer**
+
+> In Azure Databricks production environments, we generally use Serverless Compute or Classic Jobs Compute for scheduled ETL pipelines.
+>
+> Databricks recommends Serverless Compute for most new workloads because it automatically manages infrastructure, scaling, and runtime optimization.
+>
+> However, when a workload requires custom Spark configurations, specialized libraries, or compute-level control, we use Classic Jobs Compute.
+>
+> We avoid All-Purpose Compute for scheduled production ETL jobs because it is primarily intended for interactive development.
+
+**Important for interviews:** Classic Jobs Compute is still widely used in established enterprise projects, so you should understand both. The choice depends on workload compatibility, cost, performance SLAs, and infrastructure requirements.
+
+For scheduled batch workloads on serverless, Databricks also recommends evaluating **Standard mode** for potentially lower costs, rather than always using the default Performance-Optimized mode.
+
+---
+
+## QUE: is serverless newly added feature in databricks ?
+
+**Yes, Serverless Compute is relatively new in Azure Databricks compared with traditional Job Clusters.** However, it has been available for several years.
+
+## **Azure Databricks Serverless – Timeline**
+
+| Year             | Development                                                                        |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| **2022**         | Serverless SQL Warehouses introduced in Public Preview.                            |
+| **2023**         | Serverless SQL Warehouses became Generally Available (GA).                         |
+| **July 2024**    | Serverless Compute for Jobs, Notebooks and DLT became GA.                          |
+| **October 2024** | Serverless Compute started becoming enabled by default for eligible accounts.      |
+| **2025–2026**    | Further enhancements in performance, workload support and serverless capabilities. |
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn+3
+
+## **What does this mean for production projects?**
+
+**Before 2024:** Most Azure Databricks production ETL pipelines used traditional Job Clusters.
+
+**From July 2024 onward:** Serverless Jobs became a generally available alternative.
+
+**In 2026:** Both are valid production choices. Serverless is recommended for many new ETL workloads, while traditional Job Clusters remain useful when custom configurations and greater infrastructure control are required.
+
+### **Senior Data Engineer interview answer**
+
+> Traditionally, we used Classic Jobs Compute to run production ETL pipelines in Azure Databricks.
+>
+> Serverless Compute for Jobs became generally available in July 2024. It allows Databricks to automatically manage infrastructure, scaling and runtime versions.
+>
+> For newer projects, we can use Serverless Jobs when supported. However, many existing enterprise projects still use traditional Job Clusters due to custom configurations, infrastructure requirements and existing architecture.
+
+**Important:** Serverless does not mean there are no clusters or servers. It means **Databricks manages the underlying compute infrastructure instead of the data engineer.**
+
+-----------
 
