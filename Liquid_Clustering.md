@@ -8,6 +8,6 @@
   ====================================
 - Liquid Clustering is a Delta Lake optimization feature, not a native Apache Spark feature. It is available in both Azure Databricks and open-source Delta Lake.
 However, Databricks provides additional managed capabilities such as Automatic Liquid Clustering and Predictive Optimization, which are not available in standalone Spark with open-source Delta Lake.
-- ========================================
+========================================
 
 
